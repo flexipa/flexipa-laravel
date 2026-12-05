@@ -1,0 +1,40 @@
+[package]
+name = "laravel-lucid-rust"
+version = "0.1.1"
+edition.workspace = true
+rust-version.workspace = true
+description = "Lucid Architecture runtime for Laravel for Rust (Flexipa vendored 0.2 port)"
+license = "MIT"
+readme = "README.md"
+publish.workspace = true
+include = ["src/**", "tests/**", "README.md", "LICENSE"]
+
+[lib]
+name = "lucid_rust"
+
+[features]
+# Flexipa enables `laravel` only; CLI scaffolds target Lucid layouts we do not use.
+default = ["laravel"]
+laravel = ["dep:laravel", "dep:serde", "dep:serde_json"]
+cli = ["dep:clap", "dep:heck", "dep:syn", "dep:tempfile", "dep:toml_edit"]
+
+[dependencies]
+clap = { version = "4", features = ["derive"], optional = true }
+heck = { version = "0.5", optional = true }
+laravel = { workspace = true, optional = true }
+serde = { workspace = true, optional = true }
+serde_json = { workspace = true, optional = true }
+syn = { version = "2", features = ["full", "visit"], optional = true }
+tempfile = { version = "3", optional = true }
+tokio = { workspace = true }
+toml_edit = { version = "0.25", optional = true }
+
+[dev-dependencies]
+tempfile = "3"
+tokio = { workspace = true, features = ["macros"] }
+laravel = { workspace = true }
+
+[[bin]]
+name = "lucid"
+path = "src/bin/lucid.rs"
+required-features = ["cli"]

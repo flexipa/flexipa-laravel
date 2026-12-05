@@ -1,0 +1,44 @@
+# flexipa API — invoke as project:task:
+#   moon run api:dev
+#   moon run api:check
+#   moon run api:test
+language: 'rust'
+layer: 'application'
+stack: 'backend'
+tags: ['laravel', 'api']
+
+project:
+  name: 'api'
+  description: 'Flexipa Laravel for Rust ERP API'
+
+tasks:
+  check:
+    command: 'cargo'
+    args: ['check', '-p', 'flexipa_api']
+    inputs:
+      - '/rust/Cargo.toml'
+      - '/rust/Cargo.lock'
+      - '/rust/bins/api/**/*'
+      - '/rust/crates/**/*'
+    options:
+      cache: true
+
+  test:
+    command: 'cargo'
+    args: ['test', '-p', 'flexipa_api']
+    inputs:
+      - '/rust/Cargo.toml'
+      - '/rust/Cargo.lock'
+      - '/rust/bins/api/**/*'
+      - '/rust/crates/**/*'
+    options:
+      cache: false
+
+  # Laravel loads `.env` from the process cwd — moon runs tasks from this project dir.
+  dev:
+    command: 'cargo'
+    args: ['run', '-p', 'flexipa_api']
+    options:
+      persistent: true
+      runInCI: false
+      cache: false

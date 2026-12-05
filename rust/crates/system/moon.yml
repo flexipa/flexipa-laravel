@@ -1,0 +1,11 @@
+language: 'rust'
+layer: 'library'
+stack: 'backend'
+
+project:
+  name: 'system'
+  description: 'System bounded context (flexipa_system)'
+
+tags:
+  - 'laravel'
+  - 'api'

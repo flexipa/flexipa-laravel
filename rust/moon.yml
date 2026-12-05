@@ -1,0 +1,53 @@
+# Rust workspace root — shared cargo checks.
+# Run: moon run rust:check | rust:fmt | rust:clippy
+language: 'rust'
+layer: 'tool'
+stack: 'backend'
+
+project:
+  name: 'rust'
+  description: 'flexipa Rust workspace'
+
+tasks:
+  check:
+    command: 'cargo'
+    args: ['check', '--workspace']
+    inputs:
+      - 'Cargo.toml'
+      - 'Cargo.lock'
+      - 'bins/**/*'
+      - 'crates/**/*'
+    options:
+      cache: true
+
+  fmt:
+    command: 'cargo'
+    args: ['fmt', '--all']
+    options:
+      runInCI: false
+      cache: false
+    inputs:
+      - 'bins/**/*'
+      - 'crates/**/*'
+      - 'rustfmt.toml'
+      - 'bins/api/rustfmt.toml'
+
+  fmt-check:
+    command: 'cargo'
+    args: ['fmt', '--all', '--', '--check']
+    inputs:
+      - 'bins/**/*'
+      - 'crates/**/*'
+      - 'rustfmt.toml'
+      - 'bins/api/rustfmt.toml'
+
+  clippy:
+    command: 'cargo'
+    args: ['clippy', '--workspace', '--all-targets', '--', '-D', 'warnings']
+    inputs:
+      - 'Cargo.toml'
+      - 'Cargo.lock'
+      - 'bins/**/*'
+      - 'crates/**/*'
+    options:
+      cache: true

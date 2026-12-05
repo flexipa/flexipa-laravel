@@ -1,0 +1,11 @@
+language: 'rust'
+layer: 'library'
+stack: 'backend'
+
+project:
+  name: 'lucid'
+  description: 'Lucid architecture primitives (lucid_rust)'
+
+tags:
+  - 'laravel'
+  - 'api'
