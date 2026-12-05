@@ -1,0 +1,41 @@
+# TypeScript workspace root — shared oxlint/oxfmt.
+# Run: moon run ts:lint | ts:fmt | ts:fmt-check
+language: 'typescript'
+layer: 'tool'
+stack: 'frontend'
+
+project:
+  name: 'ts'
+  description: 'flexipa TypeScript workspace (shared lint/format)'
+
+tasks:
+  lint:
+    command: 'pnpm'
+    args: ['lint']
+    inputs:
+      - 'apps/**/*'
+      - 'packages/**/*'
+      - 'oxlint.config.ts'
+      - 'package.json'
+      - 'pnpm-workspace.yaml'
+
+  fmt:
+    command: 'pnpm'
+    args: ['fmt']
+    options:
+      runInCI: false
+    inputs:
+      - 'apps/**/*'
+      - 'packages/**/*'
+      - 'oxfmt.config.ts'
+      - 'package.json'
+
+  fmt-check:
+    command: 'pnpm'
+    args: ['fmt:check']
+    inputs:
+      - 'apps/**/*'
+      - 'packages/**/*'
+      - 'oxfmt.config.ts'
+      - 'package.json'
+

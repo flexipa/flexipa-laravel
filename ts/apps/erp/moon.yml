@@ -1,0 +1,80 @@
+# flexipa ERP SPA — invoke as project:task (context first):
+#   moon run erp:dev
+#   moon run erp:check
+#   moon run erp:build
+language: 'typescript'
+layer: 'application'
+stack: 'frontend'
+tags: ['solid', 'spa']
+
+project:
+  name: 'erp'
+  description: 'flexipa ERP Solid SPA'
+
+tasks:
+  dev:
+    command: 'pnpm'
+    args: ['dev']
+    options:
+      persistent: true
+      runInCI: false
+    inputs:
+      - 'src/**/*'
+      - 'package.json'
+      - 'vite.config.ts'
+      - 'env.ts'
+      - 'tsconfig.json'
+
+  build:
+    command: 'pnpm'
+    args: ['build']
+    inputs:
+      - 'src/**/*'
+      - 'public/**/*'
+      - 'package.json'
+      - 'vite.config.ts'
+      - 'env.ts'
+      - 'tsconfig.json'
+      - 'solid-env.d.ts'
+      - '/ts/pnpm-lock.yaml'
+    outputs:
+      - 'dist'
+
+  test:
+    command: 'pnpm'
+    args: ['test', '--run']
+    inputs:
+      - 'src/**/*'
+      - 'vitest-setup.ts'
+      - 'vite.config.ts'
+      - 'package.json'
+
+  lint:
+    command: 'pnpm'
+    args: ['lint']
+    inputs:
+      - 'src/**/*'
+      - 'package.json'
+      - 'vite.config.ts'
+      - 'env.ts'
+      - '/ts/oxlint.config.ts'
+
+  start:
+    command: 'pnpm'
+    args: ['start']
+    deps:
+      - '~:build'
+    options:
+      persistent: true
+      runInCI: false
+
+  # Aggregate quality gate — moon run erp:check
+  check:
+    command: 'true'
+    deps:
+      - '~:lint'
+      - '~:test'
+      - '~:build'
+    options:
+      cache: false
+      outputStyle: 'buffer-only-failure'

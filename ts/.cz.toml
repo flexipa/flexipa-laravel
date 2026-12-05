@@ -1,0 +1,32 @@
+# https://commitizen-tools.github.io/commitizen/tutorials/monorepo_guidance/
+# Bump from repo root: cz --config ts/.cz.toml bump --yes
+# Changelog / bump only include scopes: erp, ts, tsconfig
+
+[tool.commitizen]
+name = "cz_customize"
+version = "0.0.0"
+version_scheme = "semver2"
+version_provider = "commitizen"
+tag_format = "ts-v$version"
+ignored_tag_formats = ["rust-v*"]
+update_changelog_on_bump = true
+changelog_file = "CHANGELOG.md"
+bump_message = "chore(version): ts-v$new_version"
+major_version_zero = true
+version_files = [
+  "package.json:version",
+  "apps/erp/package.json:version",
+  "packages/tsconfig/package.json:version",
+]
+# Hooks run with cwd = repo root.
+pre_bump_hooks = [
+  "python3 scripts/bump-ts-version.py $CZ_PRE_NEW_VERSION",
+]
+
+[tool.commitizen.customize]
+message_template = "{{change_type}}{% if scope %}({{scope}}){% endif %}{% if breaking %}!{% endif %}: {{message}}"
+schema_pattern = "^(feat|fix|refactor|perf|chore|docs|ci|style|test|build)(\\((erp|ts|tsconfig)\\))?(!)?: .+$"
+changelog_pattern = "^(feat|fix|refactor|perf|BREAKING[\\-\\ ]CHANGE)\\((erp|ts|tsconfig)\\)"
+bump_pattern = "^(feat|fix|refactor|perf|BREAKING[\\-\\ ]CHANGE)\\((erp|ts|tsconfig)\\)"
+commit_parser = "^((?P<change_type>feat|fix|refactor|perf|BREAKING CHANGE)(?:\\((?P<scope>erp|ts|tsconfig)\\)|\\()?(?P<breaking>!)?|\\w+!):\\s(?P<message>.*)?"
+change_type_map = { "feat" = "Feat", "fix" = "Fix", "refactor" = "Refactor", "perf" = "Perf" }

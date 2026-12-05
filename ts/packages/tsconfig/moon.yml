@@ -1,0 +1,8 @@
+# Shared TS configs — moon run isn't needed; apps depend via workspace:*.
+language: 'typescript'
+layer: 'library'
+stack: 'frontend'
+
+project:
+  name: 'tsconfig'
+  description: 'Shared TypeScript base configs (@flexipa/tsconfig)'

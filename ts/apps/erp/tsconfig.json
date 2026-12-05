@@ -1,0 +1,5 @@
+{
+  "extends": "@flexipa/tsconfig/solid",
+  "include": ["src", "env.ts", "vite.config.ts", "vitest-setup.ts", "solid-env.d.ts"],
+  "exclude": ["dist", "node_modules"]
+}

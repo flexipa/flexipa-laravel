@@ -1,0 +1,37 @@
+{
+  "name": "erp",
+  "version": "0.0.0",
+  "private": true,
+  "description": "flexipa ERP frontend",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "start": "vite preview",
+    "serve": "vite preview",
+    "test": "vitest",
+    "lint": "oxlint ."
+  },
+  "dependencies": {
+    "@solidjs/web": "catalog:",
+    "@tanstack/solid-query": "^6.0.0-rc.6",
+    "@tanstack/solid-router": "catalog:",
+    "solid-js": "catalog:",
+    "valibot": "^1.4.2"
+  },
+  "devDependencies": {
+    "@flexipa/tsconfig": "workspace:*",
+    "@solidjs/diagnostics": "catalog:",
+    "@solidjs/start-devtools": "^1.0.0-next.4",
+    "@solidjs/testing-library": "^1.0.0-rc.2",
+    "@solidjs/vite-plugin": "catalog:",
+    "@tanstack/router-plugin": "1.169.0",
+    "@testing-library/jest-dom": "^7.0.0",
+    "@types/node": "catalog:",
+    "jsdom": "^31.0.0",
+    "typescript": "catalog:",
+    "vite": "catalog:",
+    "vitest": "^5.1.0"
+  }
+}
