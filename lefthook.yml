@@ -1,0 +1,34 @@
+# https://lefthook.dev/configuration/
+# Git hooks live here. Commitizen owns conventional commits / SemVer
+# (.cz.toml, ts/.cz.toml, rust/.cz.toml) — do not add commitizen git hooks.
+
+commit-msg:
+  jobs:
+    - name: conventional commit
+      run: cz check --commit-msg-file {1}
+
+pre-commit:
+  parallel: true
+  jobs:
+    - name: oxfmt
+      root: ts
+      glob: '*.{js,jsx,ts,tsx,mjs,cjs,json,jsonc,css,md}'
+      run: pnpm exec oxfmt {staged_files}
+      stage_fixed: true
+
+    - name: oxlint
+      root: ts
+      glob: '*.{js,jsx,ts,tsx,mjs,cjs}'
+      run: pnpm exec oxlint --fix {staged_files}
+      stage_fixed: true
+
+    - name: cargo fmt
+      root: rust
+      glob: '*.rs'
+      run: cargo fmt --all
+      stage_fixed: true
+
+    - name: cargo clippy
+      root: rust
+      glob: '*.rs'
+      run: cargo clippy --workspace --all-targets -- -D warnings

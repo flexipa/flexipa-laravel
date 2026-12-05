@@ -1,0 +1,12 @@
+# Root Commitizen config — interactive commits + commit-msg checks.
+# Package bumps use ts/.cz.toml and rust/.cz.toml (scoped changelogs).
+# https://commitizen-tools.github.io/commitizen/
+#
+# Scopes:
+#   ts workspace  → erp, ts, tsconfig
+#   rust workspace → api, rust
+#   shared         → moon, ci, deps, docs, vscode
+
+[tool.commitizen]
+name = "cz_conventional_commits"
+version_scheme = "semver2"

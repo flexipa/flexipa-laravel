@@ -1,0 +1,72 @@
+# OS
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Editors / IDEs
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+*.sublime-project
+*.sublime-workspace
+*.swp
+*.swo
+*~
+
+# Env / secrets
+.env
+.env.*
+!.env.example
+!.env.*.example
+!.env.testing
+
+# Logs (repo-root only; API storage logs are under Rust rules below)
+/logs/
+*.log
+
+# Local
+*.local
+.tmp/
+.temp/
+.cache/
+
+# Dependencies
+node_modules/
+
+# Build / framework output
+dist/
+.output/
+.vercel/
+.netlify/
+.wrangler/
+.vinxi/
+.nitro/
+.tanstack/
+app.config.timestamp_*.js
+
+# Package managers
+.pnpm-store/
+
+# Tooling caches / artifacts
+coverage/
+*.tsbuildinfo
+.moon/cache/
+
+# Rust
+/rust/target/
+**/target/
+*.rs.bk
+
+# Laravel Rust API storage (keep directory placeholders)
+rust/bins/api/storage/logs/*
+!rust/bins/api/storage/logs/.gitkeep
+rust/bins/api/storage/app/public/*
+!rust/bins/api/storage/app/public/.gitkeep
+rust/bins/api/storage/app/private/*
+!rust/bins/api/storage/app/private/.gitkeep
+rust/bins/api/storage/app/*.sqlite
+rust/bins/api/storage/app/*.sqlite-*

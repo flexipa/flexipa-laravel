@@ -1,0 +1,9 @@
+# https://moonrepo.dev/docs/config/toolchain
+# Versions come from the root .prototools (node, pnpm).
+
+javascript:
+  packageManager: 'pnpm'
+
+node: {}
+
+pnpm: {}

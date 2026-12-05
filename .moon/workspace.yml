@@ -1,0 +1,14 @@
+# https://moonrepo.dev/docs/config/workspace
+projects:
+  ts: 'ts'
+  erp: 'ts/apps/erp'
+  tsconfig: 'ts/packages/tsconfig'
+  rust: 'rust'
+  api: 'rust/bins/api'
+  foundation: 'rust/crates/foundation'
+  system: 'rust/crates/system'
+  lucid: 'rust/crates/lucid'
+
+vcs:
+  client: 'git'
+  defaultBranch: 'main'
